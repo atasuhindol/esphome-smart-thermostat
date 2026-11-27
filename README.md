@@ -1,18 +1,31 @@
 # ESPHome Smart Thermostat (Combi Boiler Controller)
 
-A fully local, open-source smart thermostat built on **ESP8266 (NodeMCU v2)** and **ESPHome**, featuring a custom 3D-printed enclosure with a circular bezel cutout tailored for a **0.96" SSD1306 OLED** display, **DHT22** climate sensing, physical control buttons, and dry-contact relay switching for combi boilers.
+A fully local, open-source smart thermostat built on **ESP8266 (NodeMCU v2)** and **ESPHome**, featuring a custom 3D-printed enclosure with a circular bezel cutout tailored for a **0.96" SSD1306 OLED** display, external **DHT22** climate sensing, physical control buttons, and dry-contact relay switching for combi boilers[cite: 4].
 
-![Enclosure Render](assets/render.png) *(Replace with your actual image path)*
+![Smart Thermostat Working Prototype](assets/real.jpg)
 
 ---
 
 ## ✨ Features
 
 - **Home Assistant Native Integration:** Seamless control via ESPHome API with Bang-Bang hysteresis climate control (`default: 23.0°C - 24.0°C`).
-- **Custom Circular OLED UI:** Draws a 62px diameter circular frame centered on the 128x64 SSD1306 display to align cleanly with the round physical aperture of the 3D-printed housing.
+- **Custom Circular OLED UI:** Draws a 62px diameter circular frame centered on the 128x64 SSD1306 display to align cleanly with the round physical aperture of the 3D-printed housing[cite: 4].
 - **Physical Tactile Controls:** Dedicated `UP` and `DOWN` buttons adjust the target temperature range in `0.5°C` increments.
-- **Auto-Reverting Target Preview:** Pressing either button triggers a 5-second timeout script (`mode: restart`) that temporarily displays the active target range before returning to the main ambient temperature/humidity screen.
+- **Auto-Reverting Target Preview:** Pressing either button triggers a 5-second timeout script (`mode: restart`) that temporarily displays the active target range before returning to the main ambient temperature and humidity screen.
+- **Thermal Isolation Design:** Mounts the DHT22 sensor externally on the side wall to prevent self-heating from the ESP8266 and OLED display from skewing room temperature readings[cite: 4].
 - **Fail-Safe Operation:** Works independently of Wi-Fi or Home Assistant once booted; local hysteresis and physical buttons remain fully operational offline.
+
+---
+
+## 🎨 CAD & Hardware Gallery
+
+| Photorealistic Render | Internal Mechanical Assembly |
+| :---: | :---: |
+| ![Render](assets/render.png) | ![Internal CAD](assets/dev2.png) |
+
+| Exterior CAD View | Live Hardware Build |
+| :---: | :---: |
+| ![Exterior CAD](assets/dev1.png) | ![Real Build](assets/real.jpg) |
 
 ---
 
@@ -25,8 +38,9 @@ A fully local, open-source smart thermostat built on **ESP8266 (NodeMCU v2)** an
 | **Sensor** | DHT22 (AM2302) Digital Temperature & Humidity Sensor |
 | **Relay** | 1-Channel 5V Relay Module (Dry contact / COM-NO for combi boiler) |
 | **Buttons** | 2x Momentary Tactile Push Buttons |
-| **Power Supply** | 5V DC USB / AC-DC Step-Down Module |
-| **Enclosure** | Custom 3D-printed two-tone housing (STL/STEP files in `/cad`) |
+| **Fasteners** | M2 / M3 screws for internal mounting brackets & back cover |
+| **Power Supply** | 5V DC USB (Micro-USB / USB-C) |
+| **Enclosure** | Custom 3D-printed housing with internal retention brackets |
 
 ---
 
@@ -49,12 +63,12 @@ A fully local, open-source smart thermostat built on **ESP8266 (NodeMCU v2)** an
 
 1. **Clone the Repository:**
    ```bash
-   git clone [https://github.com/YOUR_USERNAME/esphome-smart-thermostat.git](https://github.com/YOUR_USERNAME/esphome-smart-thermostat.git)
+   git clone [https://github.com/atasuhindol/esphome-smart-thermostat.git](https://github.com/atasuhindol/esphome-smart-thermostat.git)
    cd esphome-smart-thermostat
    ```
 
 2. **Create `secrets.yaml`:**
-   Create a `secrets.yaml` file in the same directory as `smart-thermostat.yaml` and populate your credentials:
+   Create a `secrets.yaml` file in the root directory and populate your credentials:
    ```yaml
    wifi_ssid: "YOUR_WIFI_SSID"
    wifi_password: "YOUR_WIFI_PASSWORD"
@@ -74,11 +88,12 @@ A fully local, open-source smart thermostat built on **ESP8266 (NodeMCU v2)** an
 
 ---
 
-## 🖨️ 3D Printing & Enclosure Notes
+## 🖨️ 3D Printing & Assembly Notes
 
-- **Design:** Two-part snap/screw-fit square base with a raised cylindrical bezel that frames the active viewing area of a standard 0.96" SSD1306 module while hiding its PCB borders.
-- **Recommended Material:** PETG or ABS/ASA (recommended over PLA if mounted near warm walls or radiators).
-- **Print Orientation:** Print the front bezel face-down on a smooth or textured PEI sheet for a clean cosmetic finish; no supports required for the main housing.
+- **Enclosure Architecture:** Features a square main body with a raised cylindrical bezel that frames the active area of the 0.96" SSD1306 module while hiding its PCB borders[cite: 2, 4].
+- **Internal Retention:** Uses dedicated internal cross-bars/brackets to rigidly secure the OLED module and electronics without relying on glue[cite: 3].
+- **Recommended Material:** PETG or ABS/ASA (preferred over PLA to prevent warping near warm walls or radiators).
+- **Print Orientation:** Print the front face down on a textured or smooth PEI sheet for a clean cosmetic finish.
 
 ---
 
